@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keith Martin | Full Stack Developer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #6366f1;
+            --accent: #a855f7;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.7;
+        }
+        
+        .navbar {
+            background: rgba(15, 15, 20, 0.95);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f172a 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(99, 102, 241, 0.15), rgba(168, 85, 247, 0.15));
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #c4d0ff, #e0bbff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            bottom: -12px;
+            left: 0;
+        }
+        
+        .card {
+            background: #16161e;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.4s ease;
+            color: #e0e0e0;
+        }
+        
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.25);
+            border-color: var(--primary);
+        }
+        
+        .tech-stack .badge {
+            font-size: 1.1rem;
+            padding: 14px 24px;
+            margin: 8px;
+            background: rgba(30, 30, 45, 0.9);
+            color: #c4d0ff;
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .tech-stack .badge:hover {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            transform: scale(1.08);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s ease;
+        }
+        
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        #topBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: none;
+            color: white;
+            font-size: 1.4rem;
+            z-index: 1000;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+        
+        footer {
+            background: #0a0a0a;
+            border-top: 1px solid rgba(99, 102, 241, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4 text-white" href="#">Keith Martin</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link text-light" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" href="#tech">Tech Stack</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <h1>Hi, I'm Keith Martin</h1>
+                    <h3 id="typing" class="mt-3 mb-4 fs-2" style="min-height: 80px; color: #c4d0ff;"></h3>
+                    <p class="lead fs-4 mb-5 opacity-90">
+                        Aspiring Full-Stack Web Developer passionate about crafting elegant, 
+                        high-performance web applications with modern technologies.
+                    </p>
+                    
+                    <a href="#projects" class="btn btn-primary btn-lg me-4 px-5">View Projects</a>
+                    <a href="#contact" class="btn btn-outline-light btn-lg px-5">Let's Connect</a>
+                </div>
+                <div class="col-lg-5 text-center">
+                    <div class="mx-auto" style="max-width: 400px;">
+                        <img src="Keith.png" alt="Keith Martin" 
+                             class="rounded-circle img-fluid border border-4 border-light shadow-lg"
+                             style="width: 400px; height: 400px; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section fade-in">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">About Me</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <p class="lead text-center">
+                        I am a passionate aspiring IT professional with a deep interest in web development. 
+                        I love solving challenging problems and building applications that provide real value to users.
+                    </p>
+                    <p class="text-center mt-4">
+                        My dream is to become a skilled <strong>Full-Stack Web Developer</strong>, creating modern 
+                        and scalable digital experiences.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section id="tech" class="section fade-in" style="background: linear-gradient(135deg, #111827 0%, #1e2937 100%);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">My Tech Stack</h2>
+            </div>
+            <div class="tech-stack text-center">
+                <span class="badge">HTML5</span>
+                <span class="badge">CSS3</span>
+                <span class="badge">Bootstrap 5</span>
+                <span class="badge">JavaScript (ES6+)</span>
+                <span class="badge">React.js</span>
+                <span class="badge">Node.js</span>
+                <span class="badge">Git & GitHub</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section fade-in">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Featured Projects</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body p-4">
+                            <h5 class="card-title text-white">Budget Tracker</h5>
+                            <p class="card-text opacity-75">
+                                Intuitive web app to track expenses, set budgets, and monitor personal finances.
+                            </p>
+                            <p class="mt-3"><strong>Tech:</strong> HTML • CSS • JavaScript</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 p-4">
+                            <a href="#" class="btn btn-sm btn-outline-light me-2">Live Demo</a>
+                            <a href="https://github.com/m4rtinkeith" target="_blank" class="btn btn-sm btn-outline-light">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body p-4">
+                            <h5 class="card-title text-white">QR Attendance System</h5>
+                            <p class="card-text opacity-75">
+                                Fast and accurate attendance tracking using QR codes for classrooms and events.
+                            </p>
+                            <p class="mt-3"><strong>Tech:</strong> Web Development • JavaScript</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 p-4">
+                            <a href="#" class="btn btn-sm btn-outline-light me-2">Live Demo</a>
+                            <a href="https://github.com/m4rtinkeith" target="_blank" class="btn btn-sm btn-outline-light">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body p-4">
+                            <h5 class="card-title text-white">Expense Tracker</h5>
+                            <p class="card-text opacity-75">
+                                Clean and simple daily expense monitoring tool to help manage spending habits.
+                            </p>
+                            <p class="mt-3"><strong>Tech:</strong> HTML • CSS • JavaScript • Local Storage</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 p-4">
+                            <a href="#" class="btn btn-sm btn-outline-light me-2">Live Demo</a>
+                            <a href="https://github.com/m4rtinkeith" target="_blank" class="btn btn-sm btn-outline-light">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section fade-in" style="background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Get In Touch</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-7 text-center">
+                    <p class="lead mb-5">
+                        I'm currently open to new opportunities and exciting web development projects.
+                    </p>
+                    
+                    <div class="mb-5 fs-5">
+                        <p><i class="fas fa-envelope me-3"></i> keithzigmundd7@email.com</p>
+                        <p><i class="fab fa-github me-3"></i> 
+                            <a href="https://github.com/m4rtinkeith" target="_blank" class="text-light">github.com/m4rtinkeith</a>
+                        </p>
+                        <p><i class="fab fa-linkedin me-3"></i> 
+                            <a href="https://www.linkedin.com/in/keith-martin-b106223bb/" target="_blank" class="text-light">linkedin.com/in/keithmartin</a>
+                        </p>
+                    </div>
+                    
+                    <button onclick="showMessage()" class="btn btn-lg px-5" 
+                            style="background: linear-gradient(135deg, var(--primary), var(--accent)); border: none;">
+                        Say Hello 👋
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 text-center text-light">
+        <div class="container">
+            <p>&copy; 2026 Keith Martin. Built with passion for web development.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button onclick="scrollToTop()" id="topBtn" class="btn">↑</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Typing Effect
+        let text = "Future Full-Stack Web Developer";
+        let i = 0;
+        function typeEffect() {
+            if (i < text.length) {
+                document.getElementById("typing").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeEffect, 65);
+            }
+        }
+
+        // Show Message
+        function showMessage() {
+            alert("Thank you for visiting my portfolio! I'll get back to you soon.");
+        }
+
+        // Scroll to Top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Scroll Effects
+        window.onscroll = function() {
+            const btn = document.getElementById("topBtn");
+            btn.style.display = (document.documentElement.scrollTop > 300) ? "block" : "none";
+
+            document.querySelectorAll(".fade-in").forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 120) {
+                    el.classList.add("show");
+                }
+            });
+        };
+
+        // Initialize
+        window.onload = typeEffect;
+    </script>
+</body>
+</html>
